@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glasses-controller"
+version = "0.2.0"
+description = "Tools for controlling and collecting logs from glasses devices."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Proprietary" }
+authors = [{ name = "glasses-controller contributors" }]
+dependencies = [
+  "backoff",
+]
+
+[project.urls]
+Repository = "https://example.invalid/glasses-controller"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["glasses_controller*"]
+
+[tool.setuptools.package-data]
+glasses_controller = ["bin/picocom"]
+
